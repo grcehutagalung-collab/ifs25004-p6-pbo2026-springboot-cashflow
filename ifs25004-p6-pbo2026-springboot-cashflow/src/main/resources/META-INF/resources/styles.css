@@ -1,0 +1,103 @@
+/* ===== Cashflow styles ===== */
+:root {
+  --cf-primary: #2563EB;
+  --cf-footer-bg: #F3F4F6;
+  --cf-income: #15803D;
+  --cf-expense: #B91C1C;
+}
+
+html, body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+/* ---- Hover pointer ---- */
+vaadin-button,
+vaadin-menu-bar-item,
+vaadin-context-menu-item,
+vaadin-tab,
+vaadin-drawer-toggle,
+vaadin-upload-button,
+vaadin-side-nav-item::part(content),
+vaadin-grid-sorter,
+a,
+.cf-avatar,
+.cf-thumb,
+.cf-preview-image {
+  cursor: pointer;
+}
+vaadin-button[disabled],
+vaadin-upload-button[disabled] {
+  cursor: not-allowed;
+}
+
+/* ---- Navbar / brand ---- */
+.cf-app-title { font-size: 1.15rem; margin: 0 var(--lumo-space-s); color: var(--cf-primary); }
+.cf-username { font-size: 0.9rem; color: var(--lumo-secondary-text-color); }
+.cf-brand { padding: var(--lumo-space-m); font-weight: 600; color: var(--cf-primary); }
+
+/* ---- Kartu halaman ---- */
+.page-card {
+  background: var(--lumo-base-color);
+  border: 1px solid var(--lumo-contrast-10pct);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+}
+
+/* ---- Ringkasan saldo ---- */
+.cf-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--lumo-space-m);
+  width: 100%;
+}
+.cf-stat {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: var(--lumo-space-m);
+  border: 1px solid var(--lumo-contrast-10pct);
+  border-radius: 10px;
+}
+.cf-stat-label { font-size: 0.8rem; color: var(--lumo-secondary-text-color); }
+.cf-stat-value { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cf-income { color: var(--cf-income); }
+.cf-expense { color: var(--cf-expense); }
+
+/* ---- Grid & thumbnail ---- */
+.cf-grid { min-height: 240px; }
+.cf-thumb { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; border: 1px solid var(--lumo-contrast-20pct); }
+
+/* ---- Modal: header primer, footer abu-abu, tombol di kanan ---- */
+vaadin-dialog-overlay.cf-dialog::part(header) {
+  background: var(--cf-primary);
+  color: #fff;
+}
+vaadin-dialog-overlay.cf-dialog::part(footer) {
+  background: var(--cf-footer-bg);
+  border-top: 1px solid var(--lumo-contrast-10pct);
+  justify-content: flex-end;
+  gap: var(--lumo-space-s);
+}
+.cf-dialog-title { color: #fff; margin: 0; font-size: 1.05rem; }
+.cf-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.75rem;
+}
+
+/* ---- Preview gambar ---- */
+.cf-preview-viewport { max-height: 65vh; overflow: auto; text-align: center; }
+.cf-preview-image { width: 100%; max-width: none; height: auto; transition: width 0.15s ease; }
+
+/* ---- Indikator loading global (bar glowing di atas layar) ---- */
+.v-loading-indicator {
+  position: fixed; z-index: 9999; top: 0; left: 0; right: auto;
+  width: 50%; height: 4px; opacity: 1; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--cf-primary), #60A5FA);
+  box-shadow: 0 0 10px var(--cf-primary), 0 0 5px #60A5FA;
+  animation: cf-loading 1.2s ease-in-out infinite;
+}
+.v-loading-indicator[style*="none"] { display: none; }
+@keyframes cf-loading {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
