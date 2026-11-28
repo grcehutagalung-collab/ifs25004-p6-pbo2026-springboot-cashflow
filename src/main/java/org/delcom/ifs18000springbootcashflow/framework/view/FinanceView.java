@@ -98,7 +98,7 @@ public class FinanceView extends VerticalLayout {
         HorizontalLayout toolbar = new HorizontalLayout(search, typeFilter, sortSelect, reload, ai, income, expense);
         toolbar.setWidthFull();
         toolbar.setDefaultVerticalComponentAlignment(FlexComponent.Alignment.END);
-        toolbar.setFlexWrap(true);
+       toolbar.getStyle().set("flex-wrap", "wrap");
 
         grid = new TransactionGrid(presenter, this::confirmDelete);
 
