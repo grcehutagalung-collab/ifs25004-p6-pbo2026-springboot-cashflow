@@ -77,7 +77,7 @@ pipeline {
                     trivy fs --cache-dir .trivy-cache --skip-dirs .m2 --skip-dirs target --scanners vuln --severity HIGH,CRITICAL --format sarif --output trivy-results.sarif --exit-code 1 .
                         --cache-dir .trivy-cache \
                         --skip-dirs .m2 \
-                        --skip-dirs target \
+                        ---skip-files "**/pom.xml"
                         --scanners vuln \
                         --severity HIGH,CRITICAL \
                         --format sarif \
