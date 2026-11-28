@@ -74,7 +74,7 @@ pipeline {
                     echo "=== Trivy Version ==="
                     trivy --version
                     echo "=== Trivy Scan ==="
-                    trivy fs \
+                    trivy fs --cache-dir .trivy-cache --skip-dirs .m2 --skip-dirs target --scanners vuln --severity HIGH,CRITICAL --format sarif --output trivy-results.sarif --exit-code 1 .
                         --cache-dir .trivy-cache \
                         --skip-dirs .m2 \
                         --skip-dirs target \
