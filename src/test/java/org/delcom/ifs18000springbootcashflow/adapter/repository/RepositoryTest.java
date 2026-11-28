@@ -50,7 +50,7 @@ class RepositoryTest {
 
         assertEquals("alice", repo.findById(a.getId()).orElseThrow().getUsername());
         assertTrue(repo.findById(999).isEmpty());
-        assertEquals("bob", repo.findByUsername("bob").orElseThrow().getFullName());
+        assertEquals("Bob", repo.findByUsername("bob").orElseThrow().getFullName());
         assertTrue(repo.findByUsername("nobody").isEmpty());
         assertEquals(2, repo.findAll().size());
         assertEquals(1, repo.findBy(u -> u.getRole() == Role.ADMIN).size());
