@@ -71,22 +71,24 @@ pipeline {
                     echo "======================================"
                     echo "        TRIVY SECURITY SCAN"
                     echo "======================================"
-                    echo "=== Trivy Version ==="
-                    trivy --version
-                    echo "=== Trivy Scan ==="
-                    trivy fs --cache-dir .trivy-cache --skip-dirs .m2 --skip-dirs target --scanners vuln --severity HIGH,CRITICAL --format sarif --output trivy-results.sarif --exit-code 1 .
-                        --cache-dir .trivy-cache \
-                        --skip-dirs .m2 \
-                        ---skip-files "**/pom.xml"
-                        --scanners vuln \
-                        --severity HIGH,CRITICAL \
-                        --format sarif \
-                        --output trivy-results.sarif \
-                        --exit-code 1 \
-                        .
-                    echo "=== Trivy Result ==="
-                    ls -lh trivy-results.sarif
-                '''
+                
+echo "=== Trivy Scan ==="
+
+trivy fs \
+    --cache-dir .trivy-cache \
+    --skip-dirs .m2 \
+    --skip-dirs target \
+    --skip-files "**/pom.xml" \
+    --scanners vuln \
+    --severity HIGH,CRITICAL \
+    --format sarif \
+    --output trivy-results.sarif \
+    --exit-code 1 \
+    .
+
+echo "=== Trivy Result ==="
+ls -lh trivy-results.sarif
+
             }
             post {
                 always {
