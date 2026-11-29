@@ -3,6 +3,7 @@ package org.delcom.ifs18000springbootcashflow.framework.view;
 import org.delcom.ifs18000springbootcashflow.domain.entity.User;
 import org.delcom.ifs18000springbootcashflow.domain.repository.IUserRepository;
 import org.delcom.ifs18000springbootcashflow.framework.auth.AuthSession;
+import com.vaadin.flow.component.HasElement;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
@@ -66,6 +67,8 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
         bar.setWidthFull();
         bar.setAlignItems(com.vaadin.flow.component.orderedlayout.FlexComponent.Alignment.CENTER);
         bar.addClassName("cf-navbar");
+        bar.getElement().setAttribute("role", "region");
+        bar.getElement().setAttribute("aria-label", "Bilah atas");
         bar.getStyle().set("padding", "0 var(--lumo-space-m)");
         removeNavbar();
         addToNavbar(bar);
@@ -78,8 +81,20 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
         }
         Div brand = new Div("Catatan Keuangan");
         brand.addClassName("cf-brand");
+        Div menu = new Div(brand, nav);
+        menu.getElement().setAttribute("role", "region");
+        menu.getElement().setAttribute("aria-label", "Menu samping");
         removeDrawer();
-        addToDrawer(brand, nav);
+        addToDrawer(menu);
+    }
+
+    /** Semua halaman yang memakai layout ini otomatis memiliki satu landmark main. */
+    @Override
+    public void showRouterLayoutContent(HasElement content) {
+        super.showRouterLayoutContent(content);
+        if (content != null) {
+            content.getElement().setAttribute("role", "main");
+        }
     }
 
     private void removeNavbar() {

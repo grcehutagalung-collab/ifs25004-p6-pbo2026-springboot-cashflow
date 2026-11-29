@@ -7,7 +7,7 @@ import org.delcom.ifs18000springbootcashflow.domain.repository.IUserRepository;
 import org.delcom.ifs18000springbootcashflow.usecase.AuthUseCase;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.router.RouterLink;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
@@ -38,6 +38,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         setSizeFull();
         setAlignItems(FlexComponent.Alignment.CENTER);
         setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
+        getElement().setAttribute("role", "main");
 
         // ID pada elemen <input> native agar bisa diakses Selenium/Cypress
         setNativeInputId(username, "login-username");
@@ -54,7 +55,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         PageCard card = new PageCard();
         card.setWidth("380px");
         card.setMaxWidth("100%");
-        card.add(new H2("Masuk ke Cashflow"), username, password, progress, submit,
+        card.add(new H1("Masuk ke Cashflow"), username, password, progress, submit,
                 new Paragraph(new com.vaadin.flow.component.html.Span("Belum punya akun? "),
                         new RouterLink("Daftar", RegisterView.class)));
         username.setWidthFull();

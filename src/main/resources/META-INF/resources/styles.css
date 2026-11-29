@@ -202,3 +202,13 @@ vaadin-dialog-overlay.cf-dialog::part(footer) {
         transform: translateX(200%);
     }
 }
+
+/* ===== Kontras warna (WCAG AA): hijau lebih gelap, rasio ~5.0:1 ===== */
+html {
+  --cf-primary: #15803d;
+  --lumo-primary-color: #15803d;
+  --lumo-primary-text-color: #15803d;
+  --lumo-success-color: #15803d;
+  --lumo-success-text-color: #15803d;
+}
+.cf-app-title { color: #15803d; }
