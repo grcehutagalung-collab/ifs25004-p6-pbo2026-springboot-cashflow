@@ -81,11 +81,11 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
         }
         Div brand = new Div("Catatan Keuangan");
         brand.addClassName("cf-brand");
-        Div menu = new Div(brand, nav);
-        menu.getElement().setAttribute("role", "region");
-        menu.getElement().setAttribute("aria-label", "Menu samping");
+        Div sideMenu = new Div(brand, nav);
+        sideMenu.getElement().setAttribute("role", "region");
+        sideMenu.getElement().setAttribute("aria-label", "Menu samping");
         removeDrawer();
-        addToDrawer(menu);
+        addToDrawer(sideMenu);
     }
 
     /** Semua halaman yang memakai layout ini otomatis memiliki satu landmark main. */
