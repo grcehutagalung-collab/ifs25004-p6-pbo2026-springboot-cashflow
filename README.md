@@ -8,7 +8,7 @@ Placeholder `ifs18000` harus diganti dengan username Anda (nama folder, artifact
 
     ./rename.sh ifs18005          # Linux/macOS/Git Bash/WSL
 
-Tanpa bash: di IntelliJ gunakan *Refactor > Rename* pada package `org.delcom.ifs18000springbootcashflow`,
+Tanpa bash: di IntelliJ gunakan *Refactor > Rename* pada package `ifs25004springbootcashflow`,
 lalu ganti teks `ifs18000` di `pom.xml`, `application.yaml`, `Jenkinsfile`, dan nama folder proyek.
 
 ## 2. Database
